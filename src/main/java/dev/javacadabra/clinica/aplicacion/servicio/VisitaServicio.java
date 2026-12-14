@@ -13,8 +13,8 @@ import dev.javacadabra.clinica.aplicacion.puerto.entrada.CancelarVisitaCasoUso;
 import dev.javacadabra.clinica.aplicacion.puerto.entrada.ProgramarVisitaCasoUso;
 import dev.javacadabra.clinica.aplicacion.puerto.entrada.SolicitarAnaliticaCasoUso;
 import dev.javacadabra.clinica.aplicacion.puerto.salida.LaboratorioPuerto;
+import dev.javacadabra.clinica.dominio.excepcion.HoraOcupada;
 import dev.javacadabra.clinica.dominio.excepcion.NoEncontradoExcepcion;
-import dev.javacadabra.clinica.dominio.excepcion.VisitaNoPermitidaExcepcion;
 import dev.javacadabra.clinica.dominio.modelo.MascotaId;
 import dev.javacadabra.clinica.dominio.modelo.Visita;
 import dev.javacadabra.clinica.dominio.modelo.VisitaId;
@@ -43,12 +43,12 @@ public class VisitaServicio implements ProgramarVisitaCasoUso, CancelarVisitaCas
     public VisitaDTO programar(NuevaVisitaDTO nueva) {
         MascotaId mascotaId = new MascotaId(nueva.mascotaId());
         if (mascotas.buscarPorId(mascotaId).isEmpty()) {
-            throw new NoEncontradoExcepcion("No existe la mascota " + nueva.mascotaId());
+            throw NoEncontradoExcepcion.mascota(mascotaId);
         }
         Visita visita = Visita.programar(mascotaId, nueva.veterinario(), nueva.fechaHora(), nueva.motivo(),
                 LocalDateTime.now(reloj));
         if (visitas.estaOcupado(visita.getVeterinario(), visita.getFechaHora())) {
-            throw new VisitaNoPermitidaExcepcion(visita.getVeterinario() + " ya tiene una visita a esa hora");
+            throw new HoraOcupada(visita.getVeterinario());
         }
         visitas.guardar(visita);
         return mapper.aDTO(visita);
@@ -68,7 +68,7 @@ public class VisitaServicio implements ProgramarVisitaCasoUso, CancelarVisitaCas
     }
 
     private Visita buscar(UUID visitaId) {
-        return visitas.buscarPorId(new VisitaId(visitaId))
-                .orElseThrow(() -> new NoEncontradoExcepcion("No existe la visita " + visitaId));
+        VisitaId id = new VisitaId(visitaId);
+        return visitas.buscarPorId(id).orElseThrow(() -> NoEncontradoExcepcion.visita(id));
     }
 }

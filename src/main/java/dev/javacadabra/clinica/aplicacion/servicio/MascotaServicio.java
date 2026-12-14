@@ -7,15 +7,15 @@ import dev.javacadabra.clinica.aplicacion.dto.NuevaMascotaDTO;
 import dev.javacadabra.clinica.aplicacion.mapper.MascotaMapper;
 import dev.javacadabra.clinica.aplicacion.puerto.entrada.RegistrarMascotaCasoUso;
 import dev.javacadabra.clinica.dominio.modelo.Mascota;
-import dev.javacadabra.clinica.dominio.repositorio.MascotaRepositorio;
+import dev.javacadabra.clinica.infraestructura.adaptador.salida.persistencia.MascotaRepositorioEnMemoria;
 
 @Service
 public class MascotaServicio implements RegistrarMascotaCasoUso {
 
-    private final MascotaRepositorio mascotas;
+    private final MascotaRepositorioEnMemoria mascotas;
     private final MascotaMapper mapper;
 
-    public MascotaServicio(MascotaRepositorio mascotas, MascotaMapper mapper) {
+    public MascotaServicio(MascotaRepositorioEnMemoria mascotas, MascotaMapper mapper) {
         this.mascotas = mascotas;
         this.mapper = mapper;
     }

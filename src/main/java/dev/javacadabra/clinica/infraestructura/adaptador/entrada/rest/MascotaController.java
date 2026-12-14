@@ -1,5 +1,6 @@
 package dev.javacadabra.clinica.infraestructura.adaptador.entrada.rest;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,11 +16,8 @@ import dev.javacadabra.clinica.aplicacion.puerto.entrada.RegistrarMascotaCasoUso
 @RequestMapping("/mascotas")
 public class MascotaController {
 
-    private final RegistrarMascotaCasoUso registrarMascota;
-
-    public MascotaController(RegistrarMascotaCasoUso registrarMascota) {
-        this.registrarMascota = registrarMascota;
-    }
+    @Autowired
+    private RegistrarMascotaCasoUso registrarMascota;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

@@ -1,6 +1,7 @@
 package dev.javacadabra.clinica.dominio.modelo;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.Objects;
 
 /** Agregado: una mascota y los datos de su propietario. */
@@ -47,6 +48,11 @@ public class Mascota {
 
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
+    }
+
+    /** Años cumplidos. */
+    public int getEdad() {
+        return Period.between(fechaNacimiento, LocalDate.now()).getYears();
     }
 
     public Propietario getPropietario() {

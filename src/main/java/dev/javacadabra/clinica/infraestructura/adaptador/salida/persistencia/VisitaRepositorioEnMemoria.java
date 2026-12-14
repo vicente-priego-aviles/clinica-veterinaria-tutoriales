@@ -26,6 +26,10 @@ public class VisitaRepositorioEnMemoria implements VisitaRepositorio {
         return Optional.ofNullable(visitas.get(id));
     }
 
+    public int total() {
+        return visitas.size();
+    }
+
     @Override
     public boolean estaOcupado(String veterinario, LocalDateTime fechaHora) {
         return visitas.values().stream()
