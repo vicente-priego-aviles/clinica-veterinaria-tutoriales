@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Inter, 'Noto Sans', 'DejaVu Sans', sans-serif">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="1200" height="760" rx="24" fill="#f8fafc"/>
+  <g fill="#0f766e"><ellipse cx="62" cy="72" rx="17" ry="14"/><ellipse cx="39" cy="54" rx="7" ry="9"/><ellipse cx="54" cy="42" rx="7" ry="10"/><ellipse cx="71" cy="42" rx="7" ry="10"/><ellipse cx="86" cy="54" rx="7" ry="9"/></g>
+  <text x="108" y="72" font-size="38" font-weight="700" fill="#0f172a">Clínica veterinaria</text>
+  <polygon points="900,400 750,660 450,660 300,400 450,140 750,140" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <polygon points="770,400 685,547 515,547 430,400 515,253 685,253" fill="#0f766e"/>
+  <g text-anchor="middle">
+    <text x="600" y="184" font-size="30" font-weight="700" fill="#134e4a">Aplicación</text>
+    <text x="600" y="216" font-size="22" fill="#134e4a">casos de uso y servicios</text>
+    <text x="600" y="345" font-size="32" font-weight="700" fill="#ffffff">Dominio</text>
+    <text x="600" y="392" font-size="24" fill="#ffffff">Mascota</text>
+    <text x="600" y="426" font-size="24" fill="#ffffff">Visita</text>
+    <text x="600" y="460" font-size="24" fill="#ffffff">Propietario</text>
+    <text x="600" y="502" font-size="20" fill="#99f6e4">sin Spring</text>
+    <text x="600" y="612" font-size="22" fill="#134e4a">puertos de entrada y de salida</text>
+  </g>
+  <g fill="#ffffff" stroke="#f59e0b" stroke-width="4"><rect x="30" y="335" width="205" height="130" rx="16"/><rect x="965" y="195" width="205" height="130" rx="16"/><rect x="965" y="475" width="205" height="130" rx="16"/></g>
+  <g text-anchor="middle" fill="#0f172a">
+    <text x="132" y="392" font-size="28" font-weight="700">API REST</text><text x="132" y="426" font-size="21" fill="#475569">controladores</text>
+    <text x="1067" y="252" font-size="28" font-weight="700">Persistencia</text><text x="1067" y="286" font-size="21" fill="#475569">en memoria</text>
+    <text x="1067" y="532" font-size="28" font-weight="700">Laboratorio</text><text x="1067" y="566" font-size="21" fill="#475569">simulado</text>
+    <text x="132" y="315" font-size="20" fill="#b45309">adaptador de entrada</text><text x="1067" y="175" font-size="20" fill="#b45309">adaptador de salida</text><text x="1067" y="455" font-size="20" fill="#b45309">adaptador de salida</text>
+  </g>
+  <g stroke="#334155" stroke-width="4" fill="none" marker-end="url(#f)"><path d="M238 400H296"/><path d="M962 262L732 318"/><path d="M962 540H826"/><path d="M600 226V250"/></g>
+  <text x="600" y="718" text-anchor="middle" font-size="24" fill="#334155">Las flechas son dependencias: todas van hacia dentro</text>
+</svg>

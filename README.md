@@ -1,6 +1,17 @@
 # Clínica veterinaria
 
+![Arquitectura hexagonal de la clínica: la API REST, la persistencia y el laboratorio dependen de la aplicación y del dominio](docs/arquitectura.png)
+
 Proyecto de prácticas de los tutoriales de Java (ArchUnit, jMolecules, Lombok, MapStruct, Instancio…). Es una aplicación pequeña a propósito: mascotas con su propietario, visitas con un veterinario y analíticas que se piden a un laboratorio externo simulado. Los datos se guardan en memoria.
+
+## Por dónde empezar a leer
+
+1. [Visita](src/main/java/dev/javacadabra/clinica/dominio/modelo/Visita.java): las reglas para programar y cancelar.
+2. [Mascota](src/main/java/dev/javacadabra/clinica/dominio/modelo/Mascota.java): el otro agregado, con su builder a mano.
+3. [VisitaServicio](src/main/java/dev/javacadabra/clinica/aplicacion/servicio/VisitaServicio.java): los casos de uso de las visitas.
+4. [VisitaController](src/main/java/dev/javacadabra/clinica/infraestructura/adaptador/entrada/rest/VisitaController.java): la entrada por la API.
+5. [LaboratorioSimulado](src/main/java/dev/javacadabra/clinica/infraestructura/adaptador/salida/laboratorio/LaboratorioSimulado.java): el laboratorio que falla una de cada tres veces.
+6. [ClinicaApplicationTests](src/test/java/dev/javacadabra/clinica/ClinicaApplicationTests.java): el recorrido completo, en un test.
 
 ## Arrancar
 
