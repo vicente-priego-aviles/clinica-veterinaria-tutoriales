@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: clinica-veterinaria
+
+clinica:
+  laboratorio:
+    fallar-cada: 3   # el laboratorio simulado falla una de cada tres peticiones; 0, nunca
