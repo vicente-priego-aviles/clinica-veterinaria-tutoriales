@@ -6,7 +6,7 @@ Proyecto de prácticas de los tutoriales de Java (ArchUnit, jMolecules, Lombok, 
 
 ## Por dónde empezar a leer
 
-1. [Visita](src/main/java/dev/javacadabra/clinica/dominio/modelo/Visita.java): las reglas para programar y cancelar.
+1. [Visita](src/main/java/dev/javacadabra/clinica/dominio/modelo/Visita.java): las reglas de negocio, como no programar una visita en el pasado ni cancelar una que ya ha empezado.
 2. [Mascota](src/main/java/dev/javacadabra/clinica/dominio/modelo/Mascota.java): el otro agregado, con su builder a mano.
 3. [VisitaServicio](src/main/java/dev/javacadabra/clinica/aplicacion/servicio/VisitaServicio.java): los casos de uso de las visitas.
 4. [VisitaController](src/main/java/dev/javacadabra/clinica/infraestructura/adaptador/entrada/rest/VisitaController.java): la entrada por la API.
@@ -46,3 +46,7 @@ Las dependencias van hacia dentro: infraestructura → aplicación → dominio.
 - `main` solo cambia si a un tutorial le falta algo en la base. Los tutoriales ya empezados siguen en su etiqueta.
 
 En la base hay código repetitivo a propósito (getters, un builder, constructores y mappers a mano): es lo que sustituyen Lombok y MapStruct.
+
+## Licencia
+
+[MIT](LICENSE).
